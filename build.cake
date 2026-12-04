@@ -73,7 +73,6 @@ Task("GenerateVersionInfo")
 	.Does(context =>
 	{
 		var tagVersion = GetVersionFromTag();
-		tagVersion = "3.55.0";
 		clearVersion = ClearVersionTag(tagVersion) ?? "1.0.0";
 		semanticVersionForNuget = GetSemanticVersionV1(clearVersion);
 		semanticVersion = semanticVersionForNuget + dbgSuffix;
