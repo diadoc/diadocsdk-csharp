@@ -137,6 +137,15 @@ namespace Diadoc.Api.Proto
       get { return _CanAccessReports; }
       set { _CanAccessReports = value; }
     }
+
+    private bool _CanReadDocuments = default(bool);
+    [global::ProtoBuf.ProtoMember(18, IsRequired = false, Name=@"CanReadDocuments", DataFormat = global::ProtoBuf.DataFormat.Default)]
+    [global::System.ComponentModel.DefaultValue(default(bool))]
+    public bool CanReadDocuments
+    {
+      get { return _CanReadDocuments; }
+      set { _CanReadDocuments = value; }
+    }
     private global::ProtoBuf.IExtension extensionObject;
     global::ProtoBuf.IExtension global::ProtoBuf.IExtensible.GetExtensionObject(bool createIfMissing)
       { return global::ProtoBuf.Extensible.GetExtensionObject(ref extensionObject, createIfMissing); }
