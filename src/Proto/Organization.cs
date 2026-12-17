@@ -48,6 +48,7 @@ namespace Diadoc.Api.Proto
 		bool IsTest { get; }
 		bool IsRoaming { get; }
 		string LiquidationDate { get; }
+		ForeignInformation ForeignInformation { get; }
 	}
 
 	[ComVisible(true)]
@@ -138,4 +139,27 @@ namespace Diadoc.Api.Proto
 				DepartmentId, Name, ParentDepartmentId, Abbreviation, Kpp, Address, IsDisabled);
 		}
 	}
+
+	[ComVisible(true)]
+	[Guid("0FF7B066-E1F1-4C8F-B7A1-93145A4DD53E")]
+	public interface IForeignInformation
+	{
+		string ForeignTaxpayerCode { get; }
+		string IdentificationOfStatus { get; }
+		string OtherInformation { get; }
+	}
+
+	[ComVisible(true)]
+	[Guid("CA6C8D38-CB37-41AB-9A64-6894172B739F")]
+	[ClassInterface(ClassInterfaceType.None)]
+	[ComDefaultInterface(typeof(IForeignInformation))]
+	public partial class ForeignInformation : SafeComObject, IForeignInformation
+	{
+		public override string ToString()
+		{
+			return string.Format("ForeignTaxpayerCode: {0}, IdentificationOfStatus: {1}, OtherInformation: {2}",
+				ForeignTaxpayerCode, IdentificationOfStatus, OtherInformation);
+		}
+	}
+
 }
