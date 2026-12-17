@@ -25,6 +25,7 @@ message OrganizationUserPermissions {
 	optional bool CanUseGoskeyFL = 15;
 	optional bool CanCreatePaymentOrders = 16;
 	optional bool CanAccessReports = 17;
+	optional bool CanReadDocuments = 18;
 }
 
 message AuthorizationPermission {
