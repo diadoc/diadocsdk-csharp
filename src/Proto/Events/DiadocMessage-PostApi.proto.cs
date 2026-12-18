@@ -2976,6 +2976,39 @@ namespace Diadoc.Api.Proto.Events
       get { return _ProxyDepartmentId; }
       set { _ProxyDepartmentId = value; }
     }
+    private readonly global::System.Collections.Generic.List<Diadoc.Api.Proto.Events.DraftRecipient> _Recipients = new global::System.Collections.Generic.List<Diadoc.Api.Proto.Events.DraftRecipient>();
+    [global::ProtoBuf.ProtoMember(8, Name=@"Recipients", DataFormat = global::ProtoBuf.DataFormat.Default)]
+    public global::System.Collections.Generic.List<Diadoc.Api.Proto.Events.DraftRecipient> Recipients
+    {
+      get { return _Recipients; }
+    }
+  
+    private global::ProtoBuf.IExtension extensionObject;
+    global::ProtoBuf.IExtension global::ProtoBuf.IExtensible.GetExtensionObject(bool createIfMissing)
+      { return global::ProtoBuf.Extensible.GetExtensionObject(ref extensionObject, createIfMissing); }
+  }
+  
+  [global::System.Serializable, global::ProtoBuf.ProtoContract(Name=@"DraftRecipient")]
+  public partial class DraftRecipient : global::ProtoBuf.IExtensible
+  {
+    public DraftRecipient() {}
+    
+    private string _BoxId;
+    [global::ProtoBuf.ProtoMember(1, IsRequired = true, Name=@"BoxId", DataFormat = global::ProtoBuf.DataFormat.Default)]
+    public string BoxId
+    {
+      get { return _BoxId; }
+      set { _BoxId = value; }
+    }
+
+    private string _DepartmentId = "";
+    [global::ProtoBuf.ProtoMember(2, IsRequired = false, Name=@"DepartmentId", DataFormat = global::ProtoBuf.DataFormat.Default)]
+    [global::System.ComponentModel.DefaultValue("")]
+    public string DepartmentId
+    {
+      get { return _DepartmentId; }
+      set { _DepartmentId = value; }
+    }
     private global::ProtoBuf.IExtension extensionObject;
     global::ProtoBuf.IExtension global::ProtoBuf.IExtensible.GetExtensionObject(bool createIfMissing)
       { return global::ProtoBuf.Extensible.GetExtensionObject(ref extensionObject, createIfMissing); }
