@@ -110,6 +110,15 @@ namespace Diadoc.Api.Proto.Dss
       get { return _Oid; }
       set { _Oid = value; }
     }
+
+    private string _GoskeyCertificateThumbprint = "";
+    [global::ProtoBuf.ProtoMember(3, IsRequired = false, Name=@"GoskeyCertificateThumbprint", DataFormat = global::ProtoBuf.DataFormat.Default)]
+    [global::System.ComponentModel.DefaultValue("")]
+    public string GoskeyCertificateThumbprint
+    {
+      get { return _GoskeyCertificateThumbprint; }
+      set { _GoskeyCertificateThumbprint = value; }
+    }
     private global::ProtoBuf.IExtension extensionObject;
     global::ProtoBuf.IExtension global::ProtoBuf.IExtensible.GetExtensionObject(bool createIfMissing)
       { return global::ProtoBuf.Extensible.GetExtensionObject(ref extensionObject, createIfMissing); }
