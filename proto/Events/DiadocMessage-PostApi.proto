@@ -482,6 +482,12 @@ message DraftToSend {
 	repeated DocumentSenderSignature DocumentSignatures = 5;
 	optional string ProxyBoxId = 6;
 	optional string ProxyDepartmentId = 7;
+	repeated DraftRecipient Recipients = 8;
+}
+
+message DraftRecipient {
+	required string BoxId = 1;
+	optional string DepartmentId = 2;
 }
 
 message PrepareDocumentsToSignRequest {
