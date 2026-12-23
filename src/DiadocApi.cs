@@ -25,6 +25,7 @@ using Diadoc.Api.Proto.Invoicing.Signers;
 using Diadoc.Api.Proto.KeyValueStorage;
 using Diadoc.Api.Proto.Organizations;
 using Diadoc.Api.Proto.PowersOfAttorney;
+using Diadoc.Api.Proto.Print;
 using Diadoc.Api.Proto.Registration;
 using Diadoc.Api.Proto.Workflows;
 using JetBrains.Annotations;
@@ -938,6 +939,14 @@ namespace Diadoc.Api
 			return diadocHttpApi.GeneratePrintForm(authToken, boxId, messageId, documentId);
 		}
 
+		public AsyncMethodResult GeneratePrintFormPng(string authToken, string boxId, string messageId, string documentId)
+		{
+			if (string.IsNullOrEmpty(boxId)) throw new ArgumentNullException("boxId");
+			if (string.IsNullOrEmpty(messageId)) throw new ArgumentNullException("messageId");
+			if (string.IsNullOrEmpty(documentId)) throw new ArgumentNullException("documentId");
+			return diadocHttpApi.GeneratePrintFormPng(authToken, boxId, messageId, documentId);
+		}
+
 		[Obsolete("Use GeneratePrintFormFromAttachment with string documentType parameter")]
 		public string GeneratePrintFormFromAttachment(string authToken,
 			DocumentType documentType,
@@ -955,6 +964,11 @@ namespace Diadoc.Api
 			return diadocHttpApi.GeneratePrintFormFromAttachment(authToken, documentType, content, fromBoxId);
 		}
 
+		public AsyncMethodResult GeneratePrintFormPngFromAttachment(string authToken, string documentType, byte[] content, string boxId)
+		{
+			return diadocHttpApi.GeneratePrintFormPngFromAttachment(authToken, documentType, content, boxId);
+		}
+
 		[Obsolete("Use GetGeneratedPrintForm without `documentType` parameter")]
 		public PrintFormResult GetGeneratedPrintForm(string authToken, DocumentType documentType, string printFormId)
 		{
@@ -966,6 +980,13 @@ namespace Diadoc.Api
 		{
 			if (string.IsNullOrEmpty(printFormId)) throw new ArgumentNullException("printFormId");
 			return diadocHttpApi.GetGeneratedPrintForm(authToken, printFormId);
+		}
+
+		public GeneratedPrintFormResult GetGeneratedPrintFormResult(string authToken, string boxId, string taskId)
+		{
+			if (string.IsNullOrEmpty(boxId)) throw new ArgumentNullException("boxId");
+			if (string.IsNullOrEmpty(taskId)) throw new ArgumentNullException("taskId");
+			return diadocHttpApi.GetGeneratedPrintFormResult(authToken, boxId, taskId);
 		}
 
 		public DocumentList GetDocuments(string authToken,
