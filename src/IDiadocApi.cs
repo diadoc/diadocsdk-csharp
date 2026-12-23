@@ -27,6 +27,7 @@ using Diadoc.Api.Proto.CounteragentGroups;
 using Diadoc.Api.Proto.DocumentSigning;
 using Diadoc.Api.Proto.Employees.PowersOfAttorney;
 using Diadoc.Api.Proto.PowersOfAttorney;
+using Diadoc.Api.Proto.Print;
 using Diadoc.Api.Proto.Workflows;
 using RevocationRequestInfo = Diadoc.Api.Proto.Invoicing.RevocationRequestInfo;
 using DocumentHistory = Diadoc.Api.Proto.Documents.DocumentHistory.DocumentHistory;
@@ -249,13 +250,18 @@ namespace Diadoc.Api
 		Template GetTemplate(string authToken, string boxId, string templateId, string entityId = null);
 		void RecycleDraft(string authToken, string boxId, string draftId);
 		Message SendDraft(string authToken, DraftToSend draftToSend, string operationId = null);
+
 		PrintFormResult GeneratePrintForm(string authToken, string boxId, string messageId, string documentId);
+		AsyncMethodResult GeneratePrintFormPng(string authToken, string boxId, string messageId, string documentId);
 		[Obsolete("Use GeneratePrintFormFromAttachment with string documentType parameter")]
 		string GeneratePrintFormFromAttachment(string authToken, DocumentType documentType, byte[] content, string fromBoxId = null);
 		string GeneratePrintFormFromAttachment(string authToken, string documentType, byte[] content, string fromBoxId = null);
+		AsyncMethodResult GeneratePrintFormPngFromAttachment(string authToken, string documentType, byte[] content, string boxId);
 		[Obsolete("Use GetGeneratedPrintForm without `documentType` parameter")]
 		PrintFormResult GetGeneratedPrintForm(string authToken, DocumentType documentType, string printFormId);
 		PrintFormResult GetGeneratedPrintForm(string authToken, string printFormId);
+		GeneratedPrintFormResult GetGeneratedPrintFormResult(string authToken, string boxId, string taskId);
+
 		DocumentList GetDocuments(string authToken, string boxId, string filterCategory, string counteragentBoxId, DateTime? timestampFrom, DateTime? timestampTo, string fromDocumentDate, string toDocumentDate, string departmentId, bool excludeSubdepartments, string afterIndexKey, int? count = null);
 		DocumentList GetDocuments(string authToken, DocumentsFilter filter);
 		DocumentList GetDocumentsV4(string authToken, string boxId, GetDocumentsV4Request request);
@@ -768,13 +774,18 @@ namespace Diadoc.Api
 		Task<Template> GetTemplateAsync(string authToken, string boxId, string templateId, string entityId = null);
 		Task RecycleDraftAsync(string authToken, string boxId, string draftId);
 		Task<Message> SendDraftAsync(string authToken, DraftToSend draftToSend, string operationId = null);
+
 		Task<PrintFormResult> GeneratePrintFormAsync(string authToken, string boxId, string messageId, string documentId);
+		Task<AsyncMethodResult> GeneratePrintFormPngAsync(string authToken, string boxId, string messageId, string documentId);
 		[Obsolete("Use GeneratePrintFormFromAttachmentAsync with string documentType parameter")]
 		Task<string> GeneratePrintFormFromAttachmentAsync(string authToken, DocumentType documentType, byte[] content, string fromBoxId = null);
 		Task<string> GeneratePrintFormFromAttachmentAsync(string authToken, string documentType, byte[] content, string fromBoxId = null);
+		Task<AsyncMethodResult> GeneratePrintFormPngFromAttachmentAsync(string authToken, string documentType, byte[] content, string boxId);
 		[Obsolete("Use GetGeneratedPrintFormAsync without `documentType` parameter")]
 		Task<PrintFormResult> GetGeneratedPrintFormAsync(string authToken, DocumentType documentType, string printFormId);
 		Task<PrintFormResult> GetGeneratedPrintFormAsync(string authToken, string printFormId);
+		Task<GeneratedPrintFormResult> GetGeneratedPrintFormResultAsync(string authToken, string boxId, string taskId);
+
 		Task<DocumentList> GetDocumentsAsync(string authToken, string boxId, string filterCategory, string counteragentBoxId, DateTime? timestampFrom, DateTime? timestampTo, string fromDocumentDate, string toDocumentDate, string departmentId, bool excludeSubdepartments, string afterIndexKey, int? count
  = null);
 		Task<DocumentList> GetDocumentsAsync(string authToken, DocumentsFilter filter);

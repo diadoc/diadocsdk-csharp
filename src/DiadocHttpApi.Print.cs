@@ -1,7 +1,9 @@
 ﻿using System;
 using System.Text;
 using Diadoc.Api.Http;
+using Diadoc.Api.Proto;
 using Diadoc.Api.Proto.Documents;
+using Diadoc.Api.Proto.Print;
 using JetBrains.Annotations;
 using DocumentType = Diadoc.Api.Proto.DocumentType;
 
@@ -28,10 +30,29 @@ namespace Diadoc.Api
 		}
 
 		[NotNull]
+		public AsyncMethodResult GeneratePrintFormPngFromAttachment(string authToken, string documentType, byte[] content, string boxId)
+		{
+			var queryString = new PathAndQueryBuilder("/GeneratePrintFormPngFromAttachment");
+			queryString.AddParameter("boxId", boxId);
+			queryString.AddParameter("documentType", documentType);
+			return PerformHttpRequest<AsyncMethodResult>(authToken, "POST", queryString.ToString(), content);
+		}
+
+		[NotNull]
 		public PrintFormResult GeneratePrintForm(string authToken, string boxId, string messageId, string documentId)
 		{
 			var queryString = string.Format("/GeneratePrintForm?boxId={0}&messageId={1}&documentId={2}", boxId, messageId, documentId);
 			return GetPrintFormResult(authToken, queryString);
+		}
+
+		[NotNull]
+		public AsyncMethodResult GeneratePrintFormPng(string authToken, string boxId, string messageId, string documentId)
+		{
+			var queryString = new PathAndQueryBuilder("/GeneratePrintFormPng");
+			queryString.AddParameter("boxId", boxId);
+			queryString.AddParameter("messageId", messageId);
+			queryString.AddParameter("documentId", documentId);
+			return PerformHttpRequest<AsyncMethodResult>(authToken, "POST", queryString.BuildPathAndQuery());
 		}
 
 		[NotNull]
@@ -47,6 +68,15 @@ namespace Diadoc.Api
 		{
 			var queryString = string.Format("/GetGeneratedPrintForm?printFormId={0}", printFormId);
 			return GetPrintFormResult(authToken, queryString);
+		}
+
+		[NotNull]
+		public GeneratedPrintFormResult GetGeneratedPrintFormResult(string authToken, string boxId, string taskId)
+		{
+			var queryString = new PathAndQueryBuilder("/GetGeneratedPrintFormResult");
+			queryString.AddParameter("boxId", boxId);
+			queryString.AddParameter("taskId", taskId);
+			return PerformHttpRequest<GeneratedPrintFormResult>(authToken, "GET", queryString.BuildPathAndQuery());
 		}
 
 		[NotNull]
