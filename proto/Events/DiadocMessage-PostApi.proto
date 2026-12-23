@@ -515,6 +515,7 @@ message DocumentToPatch {
 	optional Invoicing.Signer Signer = 2;
 	repeated Invoicing.Signers.ExtendedSigner ExtendedSigner = 3;
 	optional bytes SignerContent = 4;
+	optional string TitleEntityId = 5;
 }
 
 message DocumentPatchedContent {
