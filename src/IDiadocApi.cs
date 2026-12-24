@@ -53,14 +53,23 @@ namespace Diadoc.Api
 		void SetProxyCredentials([CanBeNull] NetworkCredential proxyCredentials);
 		void SetProxyCredentials([NotNull] string user, [NotNull] string password);
 		void SetProxyCredentials([NotNull] string user, [NotNull] SecureString password);
+		[Obsolete(ObsoleteReasons.UseOidcAuthentication)]
 		string Authenticate(string login, string password, string key = null, string id = null);
+		[Obsolete(ObsoleteReasons.UseOidcAuthentication)]
 		string AuthenticateByKey([NotNull] string key, [NotNull] string id);
+		[Obsolete(ObsoleteReasons.UseOidcAuthentication)]
 		string AuthenticateBySid([NotNull] string sid);
+		[Obsolete(ObsoleteReasons.UseOidcAuthentication)]
 		string Authenticate(byte[] certificateBytes, bool useLocalSystemStorage = false);
+		[Obsolete(ObsoleteReasons.UseOidcAuthentication)]
 		string Authenticate(string thumbprint, bool useLocalSystemStorage = false);
+		[Obsolete(ObsoleteReasons.UseOidcAuthentication)]
 		string AuthenticateWithKey(string thumbprint, bool useLocalSystemStorage = false, string key = null, string id = null, bool autoConfirm = true);
+		[Obsolete(ObsoleteReasons.UseOidcAuthentication)]
 		string AuthenticateWithKey(byte[] certificateBytes, bool useLocalSystemStorage = false, string key = null, string id = null, bool autoConfirm = true);
+		[Obsolete(ObsoleteReasons.UseOidcAuthentication)]
 		string AuthenticateWithKeyConfirm(byte[] certificateBytes, string token, bool saveBinding = false);
+		[Obsolete(ObsoleteReasons.UseOidcAuthentication)]
 		string AuthenticateWithKeyConfirm(string thumbprint, string token, bool saveBinding = false);
 		string AuthenticateWithOidc(string refreshToken);
 		[Obsolete("Use GetMyEmployee()")]
@@ -553,16 +562,25 @@ namespace Diadoc.Api
 
 #if !NET35
 
+		[Obsolete(ObsoleteReasons.UseOidcAuthenticationAsync)]
 		Task<string> AuthenticateAsync(string login, string password, string key = null, string id = null);
+		[Obsolete(ObsoleteReasons.UseOidcAuthenticationAsync)]
 		Task<string> AuthenticateByKeyAsync([NotNull] string key, [NotNull] string id);
+		[Obsolete(ObsoleteReasons.UseOidcAuthenticationAsync)]
 		Task<string> AuthenticateBySidAsync([NotNull] string sid);
+		[Obsolete(ObsoleteReasons.UseOidcAuthenticationAsync)]
 		Task<string> AuthenticateAsync(byte[] certificateBytes, bool useLocalSystemStorage = false);
+		[Obsolete(ObsoleteReasons.UseOidcAuthenticationAsync)]
 		Task<string> AuthenticateAsync(string thumbprint, bool useLocalSystemStorage = false);
+		[Obsolete(ObsoleteReasons.UseOidcAuthenticationAsync)]
 		Task<string> AuthenticateWithKeyAsync(string thumbprint, bool useLocalSystemStorage = false, string key =
- null, string id = null, bool autoConfirm = true);
+			 null, string id = null, bool autoConfirm = true);
+		[Obsolete(ObsoleteReasons.UseOidcAuthenticationAsync)]
 		Task<string> AuthenticateWithKeyAsync(byte[] certificateBytes, bool useLocalSystemStorage = false, string key =
- null, string id = null, bool autoConfirm = true);
+			 null, string id = null, bool autoConfirm = true);
+		[Obsolete(ObsoleteReasons.UseOidcAuthenticationAsync)]
 		Task<string> AuthenticateWithKeyConfirmAsync(byte[] certificateBytes, string token, bool saveBinding = false);
+		[Obsolete(ObsoleteReasons.UseOidcAuthenticationAsync)]
 		Task<string> AuthenticateWithKeyConfirmAsync(string thumbprint, string token, bool saveBinding = false);
 		Task<string> AuthenticateWithOidcAsync(string refreshToken);
 		Task<OrganizationUserPermissions> GetMyPermissionsAsync(string authToken, string orgId);
