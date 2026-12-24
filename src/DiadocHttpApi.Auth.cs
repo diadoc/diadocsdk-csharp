@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Text;
+using Diadoc.Api.Constants;
 using Diadoc.Api.Http;
 using Diadoc.Api.Proto;
 
@@ -7,6 +8,7 @@ namespace Diadoc.Api
 {
 	public partial class DiadocHttpApi
 	{
+		[Obsolete(ObsoleteReasons.UseOidcAuthentication)]
 		public string Authenticate(string login, string password, string key = null, string id = null)
 		{
 			var qsb = new PathAndQueryBuilder("/V3/Authenticate");
@@ -31,6 +33,7 @@ namespace Diadoc.Api
 			return PerformRequest(request);
 		}
 
+		[Obsolete(ObsoleteReasons.UseOidcAuthentication)]
 		public string AuthenticateByKey(string key, string id)
 		{
 			var qsb = new PathAndQueryBuilder("/V3/Authenticate");
@@ -50,6 +53,7 @@ namespace Diadoc.Api
 			return Encoding.UTF8.GetString(httpResponse.Content);
 		}
 
+		[Obsolete(ObsoleteReasons.UseOidcAuthentication)]
 		public string AuthenticateBySid(string sid)
 		{
 			var qsb = new PathAndQueryBuilder("/V3/Authenticate");
@@ -63,6 +67,7 @@ namespace Diadoc.Api
 			return PerformRequest(request);
 		}
 
+		[Obsolete(ObsoleteReasons.UseOidcAuthentication)]
 		public string Authenticate(byte[] certificateBytes, bool useLocalSystemStorage = false)
 		{
 			var token = AuthenticateByCertificate(
@@ -74,6 +79,7 @@ namespace Diadoc.Api
 			return ConfirmAuthenticationByCertificate(certificateBytes, token, false);
 		}
 
+		[Obsolete(ObsoleteReasons.UseOidcAuthentication)]
 		public string Authenticate(string thumbprint, bool useLocalSystemStorage = false)
 		{
 			var userCert = crypt.GetCertificateWithPrivateKey(thumbprint, useLocalSystemStorage);
@@ -87,6 +93,7 @@ namespace Diadoc.Api
 			return ConfirmAuthenticationByCertificateThumbprint(userCert.Thumbprint, token, false);
 		}
 
+		[Obsolete(ObsoleteReasons.UseOidcAuthentication)]
 		public string AuthenticateWithKey(byte[] certificateBytes, bool useLocalSystemStorage = false,
 			string key = null, string id = null, bool autoConfirm = true)
 		{
@@ -98,6 +105,7 @@ namespace Diadoc.Api
 				: token;
 		}
 
+		[Obsolete(ObsoleteReasons.UseOidcAuthentication)]
 		public string AuthenticateWithKey(string thumbprint, bool useLocalSystemStorage = false, string key = null,
 			string id = null, bool autoConfirm = true)
 		{
@@ -111,11 +119,13 @@ namespace Diadoc.Api
 				: token;
 		}
 
+		[Obsolete(ObsoleteReasons.UseOidcAuthentication)]
 		public string AuthenticateWithKeyConfirm(byte[] certificateBytes, string token, bool saveBinding = false)
 		{
 			return ConfirmAuthenticationByCertificate(certificateBytes, token, saveBinding);
 		}
 
+		[Obsolete(ObsoleteReasons.UseOidcAuthentication)]
 		public string AuthenticateWithKeyConfirm(string thumbprint, string token, bool saveBinding = false)
 		{
 			return ConfirmAuthenticationByCertificateThumbprint(thumbprint, token, saveBinding);

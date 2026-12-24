@@ -46,8 +46,11 @@ namespace Diadoc.Api
 		void EnableSystemProxyUsage();
 		void DisableSystemProxyUsage();
 		string CreateNewId();
+		[Obsolete(ObsoleteReasons.UseOidcComAuthentication)]
 		string AuthenticateWithPassword(string login, string password);
+		[Obsolete(ObsoleteReasons.UseOidcComAuthentication)]
 		string AuthenticateWithCertificate(string thumbprint, bool useLocalSystemStorage = false);
+		[Obsolete(ObsoleteReasons.UseOidcComAuthentication)]
 		string AuthenticateWithSid(string sid);
 		string AuthenticateWithOidc(string refreshToken);
 		[Obsolete("Use GetMyEmployee()")]
@@ -948,16 +951,19 @@ namespace Diadoc.Api
 			return Guid.NewGuid().ToString("N");
 		}
 
+		[Obsolete(ObsoleteReasons.UseOidcComAuthentication)]
 		public string AuthenticateWithPassword(string login, string password)
 		{
 			return diadoc.Authenticate(login, password);
 		}
 
+		[Obsolete(ObsoleteReasons.UseOidcComAuthentication)]
 		public string AuthenticateWithCertificate(string thumbprint, bool useLocalSystemStorage = false)
 		{
 			return diadoc.Authenticate(thumbprint, useLocalSystemStorage);
 		}
 
+		[Obsolete(ObsoleteReasons.UseOidcComAuthentication)]
 		public string AuthenticateWithSid(string sid)
 		{
 			return diadoc.AuthenticateBySid(sid);

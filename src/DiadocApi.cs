@@ -122,11 +122,13 @@ namespace Diadoc.Api
 			diadocHttpApi.UseOidc = true;
 		}
 
+		[Obsolete(ObsoleteReasons.UseOidcAuthentication)]
 		public string Authenticate(string login, string password, string key = null, string id = null)
 		{
 			return diadocHttpApi.Authenticate(login, password, key, id);
 		}
 
+		[Obsolete(ObsoleteReasons.UseOidcAuthentication)]
 		public string AuthenticateByKey([NotNull] string key, [NotNull] string id)
 		{
 			if (key == null) throw new ArgumentNullException("key");
@@ -134,36 +136,42 @@ namespace Diadoc.Api
 			return diadocHttpApi.AuthenticateByKey(key, id);
 		}
 
+		[Obsolete(ObsoleteReasons.UseOidcAuthentication)]
 		public string AuthenticateBySid([NotNull] string sid)
 		{
 			if (sid == null) throw new ArgumentNullException("sid");
 			return diadocHttpApi.AuthenticateBySid(sid);
 		}
 
+		[Obsolete(ObsoleteReasons.UseOidcAuthentication)]
 		public string Authenticate(byte[] certificateBytes, bool useLocalSystemStorage = false)
 		{
 			if (certificateBytes == null) throw new ArgumentNullException("certificateBytes");
 			return diadocHttpApi.Authenticate(certificateBytes, useLocalSystemStorage);
 		}
 
+		[Obsolete(ObsoleteReasons.UseOidcAuthentication)]
 		public string Authenticate(string thumbprint, bool useLocalSystemStorage = false)
 		{
 			if (thumbprint == null) throw new ArgumentNullException("thumbprint");
 			return diadocHttpApi.Authenticate(thumbprint, useLocalSystemStorage);
 		}
 
+		[Obsolete(ObsoleteReasons.UseOidcAuthentication)]
 		public string AuthenticateWithKey(string thumbprint, bool useLocalSystemStorage = false, string key = null, string id = null, bool autoConfirm = true)
 		{
 			if (thumbprint == null) throw new ArgumentNullException("thumbprint");
 			return diadocHttpApi.AuthenticateWithKey(thumbprint, useLocalSystemStorage, key, id, autoConfirm);
 		}
 
+		[Obsolete(ObsoleteReasons.UseOidcAuthentication)]
 		public string AuthenticateWithKey(byte[] certificateBytes, bool useLocalSystemStorage = false, string key = null, string id = null, bool autoConfirm = true)
 		{
 			if (certificateBytes == null) throw new ArgumentNullException("certificateBytes");
 			return diadocHttpApi.AuthenticateWithKey(certificateBytes, useLocalSystemStorage, key, id, autoConfirm);
 		}
 
+		[Obsolete(ObsoleteReasons.UseOidcAuthentication)]
 		public string AuthenticateWithKeyConfirm(byte[] certificateBytes, string token, bool saveBinding = false)
 		{
 			if (certificateBytes == null) throw new ArgumentNullException("certificateBytes");
@@ -171,6 +179,7 @@ namespace Diadoc.Api
 			return diadocHttpApi.AuthenticateWithKeyConfirm(certificateBytes, token, saveBinding);
 		}
 
+		[Obsolete(ObsoleteReasons.UseOidcAuthentication)]
 		public string AuthenticateWithKeyConfirm(string thumbprint, string token, bool saveBinding = false)
 		{
 			if (thumbprint == null) throw new ArgumentNullException("thumbprint");

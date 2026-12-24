@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Text;
 using System.Threading.Tasks;
+using Diadoc.Api.Constants;
 using Diadoc.Api.Http;
 using Diadoc.Api.Proto;
 
@@ -8,6 +9,7 @@ namespace Diadoc.Api
 {
 	public partial class DiadocHttpApi
 	{
+		[Obsolete(ObsoleteReasons.UseOidcAuthenticationAsync)]
 		public Task<string> AuthenticateAsync(
 			string login,
 			string password,
@@ -36,6 +38,7 @@ namespace Diadoc.Api
 			return PerformRequestAsync(request);
 		}
 
+		[Obsolete(ObsoleteReasons.UseOidcAuthenticationAsync)]
 		public Task<string> AuthenticateByKeyAsync(string key, string id)
 		{
 			var qsb = new PathAndQueryBuilder("/V3/Authenticate");
@@ -49,6 +52,7 @@ namespace Diadoc.Api
 			return PerformRequestAsync(request);
 		}
 
+		[Obsolete(ObsoleteReasons.UseOidcAuthenticationAsync)]
 		public Task<string> AuthenticateBySidAsync(string sid)
 		{
 			var qsb = new PathAndQueryBuilder("/V3/Authenticate");
@@ -62,6 +66,7 @@ namespace Diadoc.Api
 			return PerformRequestAsync(request);
 		}
 
+		[Obsolete(ObsoleteReasons.UseOidcAuthenticationAsync)]
 		public async Task<string> AuthenticateAsync(byte[] certificateBytes, bool useLocalSystemStorage = false)
 		{
 			var token = await AuthenticateByCertificateAsync(
@@ -74,6 +79,7 @@ namespace Diadoc.Api
 			return await ConfirmAuthenticationByCertificateAsync(certificateBytes, token, saveBinding: false).ConfigureAwait(false);
 		}
 
+		[Obsolete(ObsoleteReasons.UseOidcAuthenticationAsync)]
 		public async Task<string> AuthenticateAsync(string thumbprint, bool useLocalSystemStorage = false)
 		{
 			var userCert = crypt.GetCertificateWithPrivateKey(thumbprint, useLocalSystemStorage);
@@ -88,6 +94,7 @@ namespace Diadoc.Api
 			return await ConfirmAuthenticationByCertificateThumbprintAsync(userCert.Thumbprint, token, saveBinding: false).ConfigureAwait(false);
 		}
 
+		[Obsolete(ObsoleteReasons.UseOidcAuthenticationAsync)]
 		public async Task<string> AuthenticateWithKeyAsync(byte[] certificateBytes, bool useLocalSystemStorage = false, string key = null, string id = null, bool autoConfirm = true)
 		{
 			var authenticationWithKey = !string.IsNullOrEmpty(key);
@@ -99,6 +106,7 @@ namespace Diadoc.Api
 				: token;
 		}
 
+		[Obsolete(ObsoleteReasons.UseOidcAuthenticationAsync)]
 		public async Task<string> AuthenticateWithKeyAsync(string thumbprint, bool useLocalSystemStorage = false, string key = null, string id = null, bool autoConfirm = true)
 		{
 			var authenticationWithKey = !string.IsNullOrEmpty(key);
@@ -111,11 +119,13 @@ namespace Diadoc.Api
 				: token;
 		}
 
+		[Obsolete(ObsoleteReasons.UseOidcAuthenticationAsync)]
 		public Task<string> AuthenticateWithKeyConfirmAsync(byte[] certificateBytes, string token, bool saveBinding = false)
 		{
 			return ConfirmAuthenticationByCertificateAsync(certificateBytes, token, saveBinding);
 		}
 
+		[Obsolete(ObsoleteReasons.UseOidcAuthenticationAsync)]
 		public Task<string> AuthenticateWithKeyConfirmAsync(string thumbprint, string token, bool saveBinding = false)
 		{
 			return ConfirmAuthenticationByCertificateThumbprintAsync(thumbprint, token, saveBinding);

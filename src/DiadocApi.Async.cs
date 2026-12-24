@@ -37,11 +37,13 @@ namespace Diadoc.Api
 {
 	public partial class DiadocApi
 	{
+		[Obsolete(ObsoleteReasons.UseOidcAuthenticationAsync)]
 		public Task<string> AuthenticateAsync(string login, string password, string key = null, string id = null)
 		{
 			return diadocHttpApi.AuthenticateAsync(login, password, key, id);
 		}
 
+		[Obsolete(ObsoleteReasons.UseOidcAuthenticationAsync)]
 		public Task<string> AuthenticateByKeyAsync([NotNull] string key, [NotNull] string id)
 		{
 			if (key == null) throw new ArgumentNullException("key");
@@ -49,36 +51,42 @@ namespace Diadoc.Api
 			return diadocHttpApi.AuthenticateByKeyAsync(key, id);
 		}
 
+		[Obsolete(ObsoleteReasons.UseOidcAuthenticationAsync)]
 		public Task<string> AuthenticateBySidAsync([NotNull] string sid)
 		{
 			if (sid == null) throw new ArgumentNullException("sid");
 			return diadocHttpApi.AuthenticateBySidAsync(sid);
 		}
 
+		[Obsolete(ObsoleteReasons.UseOidcAuthenticationAsync)]
 		public Task<string> AuthenticateAsync(byte[] certificateBytes, bool useLocalSystemStorage = false)
 		{
 			if (certificateBytes == null) throw new ArgumentNullException("certificateBytes");
 			return diadocHttpApi.AuthenticateAsync(certificateBytes, useLocalSystemStorage);
 		}
 
+		[Obsolete(ObsoleteReasons.UseOidcAuthenticationAsync)]
 		public Task<string> AuthenticateAsync(string thumbprint, bool useLocalSystemStorage = false)
 		{
 			if (thumbprint == null) throw new ArgumentNullException("thumbprint");
 			return diadocHttpApi.AuthenticateAsync(thumbprint, useLocalSystemStorage);
 		}
 
+		[Obsolete(ObsoleteReasons.UseOidcAuthenticationAsync)]
 		public Task<string> AuthenticateWithKeyAsync(string thumbprint, bool useLocalSystemStorage = false, string key = null, string id = null, bool autoConfirm = true)
 		{
 			if (thumbprint == null) throw new ArgumentNullException("thumbprint");
 			return diadocHttpApi.AuthenticateWithKeyAsync(thumbprint, useLocalSystemStorage, key, id, autoConfirm);
 		}
 
+		[Obsolete(ObsoleteReasons.UseOidcAuthenticationAsync)]
 		public Task<string> AuthenticateWithKeyAsync(byte[] certificateBytes, bool useLocalSystemStorage = false, string key = null, string id = null, bool autoConfirm = true)
 		{
 			if (certificateBytes == null) throw new ArgumentNullException("certificateBytes");
 			return diadocHttpApi.AuthenticateWithKeyAsync(certificateBytes, useLocalSystemStorage, key, id, autoConfirm);
 		}
 
+		[Obsolete(ObsoleteReasons.UseOidcAuthenticationAsync)]
 		public Task<string> AuthenticateWithKeyConfirmAsync(byte[] certificateBytes, string token, bool saveBinding = false)
 		{
 			if (certificateBytes == null) throw new ArgumentNullException("certificateBytes");
@@ -86,6 +94,7 @@ namespace Diadoc.Api
 			return diadocHttpApi.AuthenticateWithKeyConfirmAsync(certificateBytes, token, saveBinding);
 		}
 
+		[Obsolete(ObsoleteReasons.UseOidcAuthenticationAsync)]
 		public Task<string> AuthenticateWithKeyConfirmAsync(string thumbprint, string token, bool saveBinding = false)
 		{
 			if (thumbprint == null) throw new ArgumentNullException("thumbprint");
