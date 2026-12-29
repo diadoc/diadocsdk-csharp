@@ -79,6 +79,7 @@ message MessagePatchToPostV2 {
     repeated EditingPatch EditingPatches = 19;
     repeated UniversalMessageAttachment UniversalMessages = 20;
     repeated TtGisFixationCancellationRequestAttachment TtGisFixationCancellationRequests = 21;
+    repeated ParticipantTitleAttachment ParticipantTitles = 22;
 }
 
 message TtGisFixationCancellationRequestAttachment {
@@ -363,6 +364,7 @@ message MessagePatchToPost {
 	repeated RecipientTitleAttachment RecipientTitles = 22;
 	repeated EditingPatch EditingPatches = 24;
 	repeated TtGisFixationCancellationRequestAttachment TtGisFixationCancellationRequests = 25;
+	repeated ParticipantTitleAttachment ParticipantTitles = 26;
 }
 
 message EditingPatch {
@@ -636,6 +638,11 @@ message PredefinedRecipientTitle {
 message ParticipantTitleToPost {
 	optional int32 TitleIndex = 1;
 	required SignedContent Content = 2;
+}
+
+message ParticipantTitleAttachment {
+	required string ParentEntityId = 1;
+	required ParticipantTitleToPost Title = 2;
 }
 
 message UnsignedContent {
