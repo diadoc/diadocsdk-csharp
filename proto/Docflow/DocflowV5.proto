@@ -48,6 +48,7 @@ message TitleAuthorDocflow
 	required TitleAuthorStatusV5 Status = 2;
 	optional SignedAttachmentV3 Title = 3;
 	optional TitleOperationResultV5 OperationResult = 4;
+	optional Documents.DocumentParticipantV2 DraftAuthor = 6;
 }
 
 enum TitleAuthorStatusV5

@@ -158,6 +158,15 @@ namespace Diadoc.Api.Proto.Docflow
       get { return _OperationResult; }
       set { _OperationResult = value; }
     }
+
+    private Diadoc.Api.Proto.Documents.DocumentParticipantV2 _DraftAuthor = null;
+    [global::ProtoBuf.ProtoMember(6, IsRequired = false, Name=@"DraftAuthor", DataFormat = global::ProtoBuf.DataFormat.Default)]
+    [global::System.ComponentModel.DefaultValue(null)]
+    public Diadoc.Api.Proto.Documents.DocumentParticipantV2 DraftAuthor
+    {
+      get { return _DraftAuthor; }
+      set { _DraftAuthor = value; }
+    }
     private global::ProtoBuf.IExtension extensionObject;
     global::ProtoBuf.IExtension global::ProtoBuf.IExtensible.GetExtensionObject(bool createIfMissing)
       { return global::ProtoBuf.Extensible.GetExtensionObject(ref extensionObject, createIfMissing); }
