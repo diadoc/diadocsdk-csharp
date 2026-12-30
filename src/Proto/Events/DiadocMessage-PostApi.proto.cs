@@ -3179,6 +3179,15 @@ namespace Diadoc.Api.Proto.Events
       get { return _SignerContent; }
       set { _SignerContent = value; }
     }
+
+    private string _TitleEntityId = "";
+    [global::ProtoBuf.ProtoMember(5, IsRequired = false, Name=@"TitleEntityId", DataFormat = global::ProtoBuf.DataFormat.Default)]
+    [global::System.ComponentModel.DefaultValue("")]
+    public string TitleEntityId
+    {
+      get { return _TitleEntityId; }
+      set { _TitleEntityId = value; }
+    }
     private global::ProtoBuf.IExtension extensionObject;
     global::ProtoBuf.IExtension global::ProtoBuf.IExtensible.GetExtensionObject(bool createIfMissing)
       { return global::ProtoBuf.Extensible.GetExtensionObject(ref extensionObject, createIfMissing); }

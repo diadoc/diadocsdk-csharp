@@ -1525,6 +1525,7 @@ namespace Diadoc.Api.Proto.Events
 		DocumentId DocumentId { get; set; }
 		Signer Signer { get; set; }
 		byte[] SignerContent { get; set; }
+		string TitleEntityId { get; set; }
 		void AddExtendedSigner([MarshalAs(UnmanagedType.IDispatch)] object item);
 	}
 
