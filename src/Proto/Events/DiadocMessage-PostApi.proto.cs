@@ -456,6 +456,13 @@ namespace Diadoc.Api.Proto.Events
       get { return _TtGisFixationCancellationRequests; }
     }
   
+    private readonly global::System.Collections.Generic.List<Diadoc.Api.Proto.Events.ParticipantTitleAttachment> _ParticipantTitles = new global::System.Collections.Generic.List<Diadoc.Api.Proto.Events.ParticipantTitleAttachment>();
+    [global::ProtoBuf.ProtoMember(22, Name=@"ParticipantTitles", DataFormat = global::ProtoBuf.DataFormat.Default)]
+    public global::System.Collections.Generic.List<Diadoc.Api.Proto.Events.ParticipantTitleAttachment> ParticipantTitles
+    {
+      get { return _ParticipantTitles; }
+    }
+  
     private global::ProtoBuf.IExtension extensionObject;
     global::ProtoBuf.IExtension global::ProtoBuf.IExtensible.GetExtensionObject(bool createIfMissing)
       { return global::ProtoBuf.Extensible.GetExtensionObject(ref extensionObject, createIfMissing); }
@@ -2282,6 +2289,13 @@ namespace Diadoc.Api.Proto.Events
       get { return _TtGisFixationCancellationRequests; }
     }
   
+    private readonly global::System.Collections.Generic.List<Diadoc.Api.Proto.Events.ParticipantTitleAttachment> _ParticipantTitles = new global::System.Collections.Generic.List<Diadoc.Api.Proto.Events.ParticipantTitleAttachment>();
+    [global::ProtoBuf.ProtoMember(26, Name=@"ParticipantTitles", DataFormat = global::ProtoBuf.DataFormat.Default)]
+    public global::System.Collections.Generic.List<Diadoc.Api.Proto.Events.ParticipantTitleAttachment> ParticipantTitles
+    {
+      get { return _ParticipantTitles; }
+    }
+  
     private global::ProtoBuf.IExtension extensionObject;
     global::ProtoBuf.IExtension global::ProtoBuf.IExtensible.GetExtensionObject(bool createIfMissing)
       { return global::ProtoBuf.Extensible.GetExtensionObject(ref extensionObject, createIfMissing); }
@@ -3866,6 +3880,30 @@ namespace Diadoc.Api.Proto.Events
     {
       get { return _Content; }
       set { _Content = value; }
+    }
+    private global::ProtoBuf.IExtension extensionObject;
+    global::ProtoBuf.IExtension global::ProtoBuf.IExtensible.GetExtensionObject(bool createIfMissing)
+      { return global::ProtoBuf.Extensible.GetExtensionObject(ref extensionObject, createIfMissing); }
+  }
+  
+  [global::System.Serializable, global::ProtoBuf.ProtoContract(Name=@"ParticipantTitleAttachment")]
+  public partial class ParticipantTitleAttachment : global::ProtoBuf.IExtensible
+  {
+    public ParticipantTitleAttachment() {}
+    
+    private string _ParentEntityId;
+    [global::ProtoBuf.ProtoMember(1, IsRequired = true, Name=@"ParentEntityId", DataFormat = global::ProtoBuf.DataFormat.Default)]
+    public string ParentEntityId
+    {
+      get { return _ParentEntityId; }
+      set { _ParentEntityId = value; }
+    }
+    private Diadoc.Api.Proto.Events.ParticipantTitleToPost _Title;
+    [global::ProtoBuf.ProtoMember(2, IsRequired = true, Name=@"Title", DataFormat = global::ProtoBuf.DataFormat.Default)]
+    public Diadoc.Api.Proto.Events.ParticipantTitleToPost Title
+    {
+      get { return _Title; }
+      set { _Title = value; }
     }
     private global::ProtoBuf.IExtension extensionObject;
     global::ProtoBuf.IExtension global::ProtoBuf.IExtensible.GetExtensionObject(bool createIfMissing)
