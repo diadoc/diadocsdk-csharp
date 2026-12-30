@@ -2040,6 +2040,13 @@ namespace Diadoc.Api.Proto.Events
       get { return _FromDraftDocumentId; }
       set { _FromDraftDocumentId = value; }
     }
+    private readonly global::System.Collections.Generic.List<Diadoc.Api.Proto.Events.ParticipantTitleToPost> _ParticipantTitles = new global::System.Collections.Generic.List<Diadoc.Api.Proto.Events.ParticipantTitleToPost>();
+    [global::ProtoBuf.ProtoMember(21, Name=@"ParticipantTitles", DataFormat = global::ProtoBuf.DataFormat.Default)]
+    public global::System.Collections.Generic.List<Diadoc.Api.Proto.Events.ParticipantTitleToPost> ParticipantTitles
+    {
+      get { return _ParticipantTitles; }
+    }
+  
     private global::ProtoBuf.IExtension extensionObject;
     global::ProtoBuf.IExtension global::ProtoBuf.IExtensible.GetExtensionObject(bool createIfMissing)
       { return global::ProtoBuf.Extensible.GetExtensionObject(ref extensionObject, createIfMissing); }
@@ -3833,6 +3840,32 @@ namespace Diadoc.Api.Proto.Events
     {
       get { return _UnsignedContent; }
       set { _UnsignedContent = value; }
+    }
+    private global::ProtoBuf.IExtension extensionObject;
+    global::ProtoBuf.IExtension global::ProtoBuf.IExtensible.GetExtensionObject(bool createIfMissing)
+      { return global::ProtoBuf.Extensible.GetExtensionObject(ref extensionObject, createIfMissing); }
+  }
+  
+  [global::System.Serializable, global::ProtoBuf.ProtoContract(Name=@"ParticipantTitleToPost")]
+  public partial class ParticipantTitleToPost : global::ProtoBuf.IExtensible
+  {
+    public ParticipantTitleToPost() {}
+    
+
+    private int _TitleIndex = default(int);
+    [global::ProtoBuf.ProtoMember(1, IsRequired = false, Name=@"TitleIndex", DataFormat = global::ProtoBuf.DataFormat.TwosComplement)]
+    [global::System.ComponentModel.DefaultValue(default(int))]
+    public int TitleIndex
+    {
+      get { return _TitleIndex; }
+      set { _TitleIndex = value; }
+    }
+    private Diadoc.Api.Proto.Events.SignedContent _Content;
+    [global::ProtoBuf.ProtoMember(2, IsRequired = true, Name=@"Content", DataFormat = global::ProtoBuf.DataFormat.Default)]
+    public Diadoc.Api.Proto.Events.SignedContent Content
+    {
+      get { return _Content; }
+      set { _Content = value; }
     }
     private global::ProtoBuf.IExtension extensionObject;
     global::ProtoBuf.IExtension global::ProtoBuf.IExtensible.GetExtensionObject(bool createIfMissing)

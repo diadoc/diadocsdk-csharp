@@ -324,6 +324,7 @@ message DocumentAttachment {
 	optional string EditingSettingId = 18;
 	repeated DocumentParticipantRoleInfo ParticipantRoles = 19;
 	optional string FromDraftDocumentId = 20;
+	repeated ParticipantTitleToPost ParticipantTitles = 21;
 }
 
 message DocumentParticipantRoleInfo {
@@ -630,6 +631,11 @@ message TemplateRefusalAttachment {
 
 message PredefinedRecipientTitle {
 	required UnsignedContent UnsignedContent = 1;
+}
+
+message ParticipantTitleToPost {
+	optional int32 TitleIndex = 1;
+	required SignedContent Content = 2;
 }
 
 message UnsignedContent {
